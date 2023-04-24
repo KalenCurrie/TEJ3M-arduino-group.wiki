@@ -1,8 +1,7 @@
 Welcome to the TEJ3M-arduino-group wiki!
 ![](https://i.ibb.co/gj3M10w/unnamed.jpg)
 
-.....
-
+'''
 int red = 10;
 int yellow = 9;
 int green = 8;
@@ -43,3 +42,5 @@ void changeLights(){
   digitalWrite(green, HIGH);
   delay(3000);
 }
+
+'''
