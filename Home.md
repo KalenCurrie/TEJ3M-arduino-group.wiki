@@ -861,4 +861,201 @@ void lights()
   
 }
 ```
+May 4th
+
+![](https://ibb.co/MM8zyYf)
+```
+///*
+//  Showing number 0-9 on a Common Anode 7-segment LED display
+//  Displays the numbers 0-9 on the display, with one second inbetween.
+//    A
+//   ---
+//F |   | B
+//  | G |
+//   ---
+//E |   | C
+//  |   |
+//   ---
+//    D
+//  */
+//
+//
+const int zero[7] = {HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, LOW};
+const int one[7] = {LOW, HIGH, HIGH, LOW, LOW, LOW, LOW};
+const int two[7] = {HIGH, HIGH, LOW, HIGH, HIGH, LOW, HIGH};
+const int three[7] = {HIGH, HIGH, HIGH, HIGH, LOW, LOW, HIGH};
+const int four[7] = {LOW, HIGH, HIGH, LOW, LOW, HIGH, HIGH};
+const int five[7] = {HIGH, LOW, HIGH, HIGH, LOW, HIGH, HIGH};
+const int six[7] = {HIGH, LOW, HIGH, HIGH, HIGH, HIGH, HIGH};
+const int seven[7] = {HIGH, HIGH, HIGH, LOW, LOW, LOW, LOW};
+const int eight[7] = {HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH};
+const int nine[7] = {HIGH, HIGH, HIGH, LOW, LOW, HIGH, HIGH};
+
+// Set up an array of pointers to the digits, so that we can easily index them later
+const int* digits[10] = {zero, one, two, three, four, five, six, seven, eight, nine};
+
+// Set up the pin numbers for the first and last segment pins
+const int firstSegmentPin = 2;
+const int lastSegmentPin = 8;
+
+// Set up the pin numbers for the first and last multiplexor pins
+const int firstMuxPin = 15;
+const int lastMuxPin = 18;
+
+// Set the number of digits to display
+const int displayDigitCount = 4;
+
+// Set up the button pin number
+int button = 13;
+
+// lights
+int red = 11;
+int yellow = 10;
+int green = 9;
+
+// Function to reset the display by turning off all the multiplexor pins
+void resetDisplay()
+{
+  for (int i = firstMuxPin; i <= lastMuxPin; ++i)
+  {
+    digitalWrite(i, HIGH);
+  }
+}
+
+
+
+// Function to light up the segments of a specific digit based on its value
+void writeDisplayDigit(int value, int index)
+{
+  for (int i = 0; i < 7; ++i)
+  {
+    // Set the segment pin to the appropriate value (HIGH or LOW) based on the digit's array
+    digitalWrite(i + firstSegmentPin, digits[value][i]);
+  }
+  // Turn on the specific multiplexor pin to display the digit
+  digitalWrite(index + firstMuxPin, LOW);
+}
+
+
+// Function to display an array of values on the LED display, one digit at a time
+void writeDisplay(int values[displayDigitCount])
+{
+  for (int i = 0; i < displayDigitCount; ++i)
+  {
+    // Reset the display by turning off all the multiplexor pins
+    resetDisplay();
+    // Light up the segments of the current digit
+    writeDisplayDigit(values[i], i);
+    // Delay for a short period to allow the segment to be displayed
+    delay(1);
+  }
+}
+
+
+
+// the setup routine runs once when you press reset:
+void setup()
+{
+  // Initialize all the digital pins as outputs
+  for (int i = firstSegmentPin; i <= lastMuxPin; ++i)
+  {
+    pinMode(i, OUTPUT); // initialize the digital pins as outputs.
+  }
+  //turn off all pins in the multiplexer
+  resetDisplay();
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+
+  digitalWrite(green, HIGH);
+  digitalWrite(yellow,HIGH);
+  digitalWrite(red,LOW);
+}
+
+
+
+void loop()
+{
+  if (digitalRead(button) == HIGH) {
+    delay(15);
+    if (digitalRead(button) == HIGH) {
+      countdown();
+      lights();
+    }
+  }
+}
+
+
+
+void countdown ()
+{
+  int values[4] = {0, 0, 1, 0};
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 9;
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 8;
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 7;
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 6;
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 5;
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 4;
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 3;
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 2;
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 1;
+  writeDisplay(values);
+  delay(1000);
+
+  values[3] = 0;
+  writeDisplay(values);
+  delay(1000);
+}
+
+
+void lights()
+{
+  digitalWrite(red, HIGH); 
+  digitalWrite(yellow, LOW); 
+  digitalWrite(green, HIGH); 
+  delay(3000);
+  
+  digitalWrite(red, HIGH); 
+  digitalWrite(yellow, HIGH); 
+  digitalWrite(green, LOW); 
+  delay(10000); 
+  
+  digitalWrite(red, LOW); 
+  digitalWrite(yellow, HIGH); 
+  digitalWrite(green, HIGH); 
+  delay(3000); 
+  
+  digitalWrite(red, LOW); 
+  digitalWrite(yellow, HIGH); 
+  digitalWrite(green, HIGH);
+  delay(3000);
+}
+```
 
